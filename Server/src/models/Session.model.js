@@ -1,0 +1,36 @@
+import mongoose from 'mongoose';
+
+const sessionSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: [ true, "User ID is required." ],
+    },
+    refreshTokenHash: {
+        type: String,
+        required: [ true, "Refresh Token Hash is required." ]
+    },
+    ip: {
+        type: String,
+        required: [ true, 'IP address is required.' ]
+    },
+    userAgent: {
+        type: String,
+        required: [ true, "User Agent is required." ]
+    },
+    revoked: {
+        type: Boolean,
+        default: false
+    },
+    expireAt: {
+        type: Date,
+        required: true,
+        index: { expires: 0 }
+    }
+}, {
+    timestamps: true
+})
+
+const sessionModel = mongoose.model("Sessions", sessionSchema)
+
+export default sessionModel;

@@ -1,0 +1,33 @@
+:root {
+    /* Login, Register and Home Page */
+    --button-bg-color: #ff0156;
+    --button-bg-color-hover: #d41857;
+    --text-white: #fff;
+
+    /* Home Page */
+    --card-bg-color: #161b22;
+    --input-bg-color: #1e2535;
+    --border-color: #2a3348;
+    --text-color: #ff2d78;
+    --text-color-hover: #c81b59;
+    --text-muted:     #7d8590;
+
+    /* Interview Page */
+    --severity-high: #ff4d4d;
+    --severity-medium: #f5a623;
+    --severity-low: #3fb950;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body, #root {
+    width: 100%;
+    background-color: rgb(23, 22, 22);
+    color: whitesmoke;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+

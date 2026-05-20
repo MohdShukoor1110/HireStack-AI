@@ -1,0 +1,17 @@
+.btn-custom {
+    background: var(--button-bg-color) !important;
+    color: var(--text-white) !important;
+}
+
+.btn-custom:hover {
+    background: var(--button-bg-color-hover) !important;
+}
+
+.custom-color {
+    color: var(--text-color) !important;
+    text-decoration: none !important;
+}
+
+.custom-color:hover {
+    color: var(--text-color-hover) !important;
+}

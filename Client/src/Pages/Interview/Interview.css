@@ -1,0 +1,167 @@
+.border {
+    border: 2px solid #fff !important;
+}
+
+.rounded {
+    border-radius: 20px !important;
+}
+
+.rounded-pill {
+    border-radius: 50px !important;
+}
+
+.btn-outline-light {
+    border: 2px solid #fff;
+}
+
+hr {
+    border-color: #fff;
+}
+
+.progress-circle {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin: auto;
+}
+
+.progress-circle svg {
+    transform: rotate(-90deg);
+}
+
+circle {
+    fill: none;
+    stroke-width: 10;
+}
+
+.bg {
+    stroke: #333;
+}
+
+.progress {
+    stroke: white;
+
+    stroke-dasharray: 440;
+    stroke-dashoffset: 110;
+
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.score-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.no-of-questions {
+    height: 45px;
+    width: 45px;
+    margin-right: 10px;
+}
+
+.card-bg-custom {
+    background: var(--card-bg-color);
+}
+
+.skills-color-Low {
+    background: rgba(63, 185, 80, 0.1);
+    color: var(--severity-low);
+}
+
+.skills-color-Medium {
+    background: rgba(245, 166, 35, 0.1);
+    color: var(--severity-medium);
+}
+
+.skills-color-High {
+    background: rgba(225, 77, 77, 0.1);
+    color: var(--severity-high);
+}
+
+.skills-border-Low {
+    border: 1px solid var(--severity-low);
+}
+
+.skills-border-Medium {
+    border: 1px solid var(--severity-medium);
+}
+
+.skills-border-High {
+    border: 1px solid var(--severity-high);
+}
+
+.left-content-label-active,
+.question-label {
+    background: rgba(255, 45, 120, 0.1) !important;
+    color: var(--text-color) !important;
+    border: none !important;
+}
+
+.question-intention {
+    color: #a78bfa !important;
+    background: rgba(167, 139, 250, 0.2) !important;
+}
+
+.question-answer {
+    color: #3fb950 !important;
+    background: rgba(63, 185, 80, 0.1) !important;
+}
+
+.roadmap-day {
+    color: var(--text-color) !important;
+    background: rgba(255, 45, 120, 0.1);
+}
+
+.bg-custom {
+    background: rgba(255, 45, 120, 0.5) !important;
+}
+
+.progress-high {
+    stroke: var(--severity-low);
+    transition: stroke 0.25s ease;
+}
+
+.progress-medium {
+    stroke: var(--severity-medium);
+    transition: stroke 0.25s ease;
+}
+
+.progress-low {
+    stroke: var(--severity-high);
+    transition: stroke 0.25s ease;
+}
+
+.progress-text-high {
+    color: var(--severity-low);
+}
+
+.progress-text-medium {
+    color: var(--severity-medium);
+}
+
+.progress-text-low {
+    color: var(--severity-high);
+}
+
+.button-custom {
+    color: #fff !important;
+    background: var(--text-color) !important;
+}
+
+.button-custom:hover {
+    background: var(--text-color-hover) !important;
+}
+
+.badge-custom {
+    border: 1px solid gray !important;
+    background: #1e2535 !important;
+}
+
+.background-custom {
+    background: #1e2535 !important;
+}

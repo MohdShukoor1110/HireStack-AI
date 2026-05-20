@@ -1,0 +1,101 @@
+.logo-color-custom {
+    background: linear-gradient(180deg, var(--text-color) 30%, #ff7c7c 50%, var(--text-color-hover) 80%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+textarea.form-control::placeholder {
+    color: whitesmoke;
+    opacity: 0.3;
+}
+
+textarea.form-control {
+    color: whitesmoke !important;
+}
+
+textarea.form-control:focus {
+    border-color: var(--text-color) !important;
+    color: whitesmoke !important;
+}
+
+.hover-effect:hover {
+    border-color: var(--text-color) !important;
+    color: whitesmoke !important;
+}
+
+.footer-info {
+    color: var(--text-muted);
+}
+
+.card-bg-custom {
+    background: var(--card-bg-color);
+}
+
+.reports-match-score {
+    color: #821e42
+}
+
+.footer-text-custom a {
+    color: var(--text-muted) !important;
+    text-decoration: none !important;
+}
+
+.footer-text-custom a:hover {
+    color: #ffffff !important;
+    text-decoration: none !important;
+}
+
+.input-bg-custom {
+    background: var(--input-bg-color) !important;
+}
+
+.reports-hover-effect:hover {
+    border: 1px solid var(--text-color) !important;
+}
+
+.reports-hover-effect:hover h5, .reports-hover-effect:hover h6 {
+    color: #fff
+}
+
+.reports-hover-effect:hover p {
+    color: var(--text-color);
+}
+
+.resume-name {
+    color: var(--text-color);
+}
+
+.resume-input svg {
+    color: var(--text-color-hover)
+}
+
+.resume-input h6 {
+    color: #fff;
+}
+
+.resume-input:hover h6, .resume-input:hover svg {
+    color: var(--text-color);
+}
+
+.resume-input p {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.job-profile-svg-color {
+    color: var(--text-color) !important;
+}
+
+.button-custom {
+    color: #fff !important;
+    background: var(--text-color) !important;
+}
+
+.button-custom:hover {
+    background: var(--text-color-hover) !important;
+}
+
+.reports-bg-custom {
+    background: #1e2535 !important;
+}
