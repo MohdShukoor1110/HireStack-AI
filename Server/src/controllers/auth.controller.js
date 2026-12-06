@@ -59,6 +59,7 @@ async function registerController(req, res) {
             verified: user.verified
         }});
     } catch (error) {
+        console.error('Registration failed:', error);
         return res.status(500).json({ message: 'Error registering user' });
     }
 }

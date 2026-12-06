@@ -17,9 +17,9 @@ if (!process.env.GOOGLE_GENAI_API_KEY) {
     throw new Error("Google's GenAI API Key is not defined in environment variables")
 }
 
-if (!process.env.GOOGLE_CLIENT_ID) {
+/* if (!process.env.GOOGLE_CLIENT_ID) {
     throw new Error("Client Id is not defined in environment variables")
-}
+} 
 
 if (!process.env.GOOGLE_CLIENT_SECRET) {
     throw new Error("Client Secret is not defined in environment variables")
@@ -31,6 +31,14 @@ if (!process.env.GOOGLE_REFRESH_TOKEN) {
 
 if (!process.env.GOOGLE_USER) {
     throw new Error("Google User is not defined in environment variables")
+} */
+
+if (!process.env.RESEND_API_KEY) {
+    throw new Error("Resend API key is not defined in environment variables");
+}
+
+if (!process.env.RESEND_FROM_EMAIL) {
+    throw new Error("Resend sender email is not defined in environment variables");
 }
 
 const config = {
@@ -38,10 +46,13 @@ const config = {
     MONGO_URI : process.env.MONGO_URI,
     JWT_SECRET_KEY : process.env.JWT_SECRET_KEY,
     GOOGLE_GENAI_API_KEY : process.env.GOOGLE_GENAI_API_KEY,
-    GOOGLE_CLIENT_ID : process.env.GOOGLE_CLIENT_ID,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL
+
+    /* GOOGLE_CLIENT_ID : process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET : process.env.GOOGLE_CLIENT_SECRET,
     GOOGLE_REFRESH_TOKEN : process.env.GOOGLE_REFRESH_TOKEN,
-    GOOGLE_USER : process.env.GOOGLE_USER
+    GOOGLE_USER : process.env.GOOGLE_USER */
 }
 
 export default config;
