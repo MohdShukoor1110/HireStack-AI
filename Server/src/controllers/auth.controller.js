@@ -121,10 +121,13 @@ async function loginController(req, res) {
             { expiresIn: '10m' }
         );
 
+        const isProduction = config.PRODUCTION === "production";
+
         res.cookie('refreshToken', refreshToken, {
             httpOnly: true,
-            secure: true,
-            sameSite: "strict",
+            secure: isProduction,
+            sameSite: isProduction ? "none" : "lax",
+            path: "/",
             maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
         });
 
@@ -313,10 +316,13 @@ async function refreshTokenController (req, res) {
     refreshSession.expireAt = refreshTokenExpireDate;
     await refreshSession.save();
 
+    const isProduction = config.PRODUCTION === "production";
+
     res.cookie("refreshToken", newRefreshToken, {
         httpOnly: true,
-        secure: true,
-        sameSite: "strict",
+        secure: isProduction,
+        sameSite: isProduction ? "none" : "lax",
+        path: "/",
         maxAge: 7 * 24 * 60 * 60 * 1000 // 7 days
     })
 

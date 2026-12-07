@@ -41,13 +41,18 @@ if (!process.env.RESEND_FROM_EMAIL) {
     throw new Error("Resend sender email is not defined in environment variables");
 }
 
+if (!process.env.PRODUCTION) {
+    throw new Error("Resend sender email is not defined in environment variables");
+}
+
 const config = {
     PORT : process.env.PORT,
     MONGO_URI : process.env.MONGO_URI,
     JWT_SECRET_KEY : process.env.JWT_SECRET_KEY,
     GOOGLE_GENAI_API_KEY : process.env.GOOGLE_GENAI_API_KEY,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
-    RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL
+    RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL,
+    PRODUCTION: process.env.PRODUCTION
 
     /* GOOGLE_CLIENT_ID : process.env.GOOGLE_CLIENT_ID,
     GOOGLE_CLIENT_SECRET : process.env.GOOGLE_CLIENT_SECRET,
