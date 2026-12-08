@@ -25,8 +25,6 @@ const Register = () => {
             password: ""
         })
     }
-
-    console.log("formData: ", formData);
     
     // show loading at register page
     if (isLoading) {
