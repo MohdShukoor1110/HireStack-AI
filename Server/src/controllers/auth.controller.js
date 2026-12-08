@@ -153,17 +153,7 @@ async function loginController(req, res) {
  * @access Private (requires authentication)
  */
 async function getMeController(req, res) {
-    const token = req.headers.authorization?.split(" ")[ 1 ];
-
-    if (!token) {
-        return res.status(401).json({
-            message: "Token not found"
-        })
-    };
-
-    const decoded = jwt.verify(token, config.JWT_SECRET_KEY);
-
-    const user = await userModel.findById(decoded.id)
+    const user = await userModel.findById(req.user.id)
 
     if (!user) {
         return res.status(200).json({
