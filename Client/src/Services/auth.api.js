@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-    baseURL: 'https://hirestack-ai-backend.onrender.com/api',
+    baseURL: 'https://hirestack-ai-y94r.onrender.com/api',
     withCredentials: true
 });
 
