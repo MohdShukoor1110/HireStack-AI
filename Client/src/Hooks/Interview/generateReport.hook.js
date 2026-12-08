@@ -21,8 +21,8 @@ export const useGenerateReportHook = () => {
             toast.success(data?.message)
             navigate(`/interview/${id}`);
         },
-        onError: () => {
-            toast.error("Failed to generate Interview Report")
+        onError: (error) => {
+            toast.error(error.response?.data?.message || "Failed to generate Interview Report")
         }
     })
     return {
