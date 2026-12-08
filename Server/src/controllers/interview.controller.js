@@ -7,29 +7,56 @@ import interviewReportModel from '../models/interviewReport.model.js';
  * @description Generate an interview report for a candidate based on their resume, self description and the job description.
  */
 export async function generateInterviewReportController(req, res) {
+    if (!req.file) {
+        return res.status(400).json({ message: "Please upload a PDF resume." });
+    }
 
-    const resumeContent = await new PDFParse(Uint8Array.from(req.file.buffer)).getText();
+    let failureStage = "PDF parsing";
 
-    const { selfDescription, jobDescription } = req.body;
+    try {
+        const resumeContent = await new PDFParse(Uint8Array.from(req.file.buffer)).getText();
+        const { selfDescription, jobDescription } = req.body;
 
-    const interviewReportByAI = await generateInterviewReport({ 
-        resume: resumeContent.text,
-        selfDescription,
-        jobDescription
-    });
+        if (!resumeContent.text?.trim()) {
+            return res.status(422).json({ message: "Could not extract text from the uploaded PDF." });
+        }
 
-    const saveInterviewReport = await interviewReportModel.create({
-        user: req.user.id,
-        resume: resumeContent.text,
-        selfDescription,
-        jobDescription,
-        ...interviewReportByAI
-    })
+        failureStage = "AI generation";
+        const interviewReportByAI = await generateInterviewReport({
+            resume: resumeContent.text,
+            selfDescription,
+            jobDescription
+        });
 
-    return res.status(201).json({
-        message: "Interview report generated successfully",
-        interviewReport: saveInterviewReport
-    });
+        failureStage = "database save";
+        const saveInterviewReport = await interviewReportModel.create({
+            user: req.user.id,
+            resume: resumeContent.text,
+            selfDescription,
+            jobDescription,
+            ...interviewReportByAI
+        });
+
+        return res.status(201).json({
+            message: "Interview report generated successfully",
+            interviewReport: saveInterviewReport
+        });
+    } catch (error) {
+        console.error(`Interview report ${failureStage} failed:`, {
+            message: error?.message,
+            code: error?.code,
+            status: error?.status ?? error?.statusCode
+        });
+
+        const statusCode = failureStage === "PDF parsing" ? 422
+            : failureStage === "AI generation" ? 502
+            : 500;
+        return res.status(statusCode).json({
+            message: failureStage === "PDF parsing"
+                ? "Unable to read the uploaded PDF."
+                : `Interview report failed during ${failureStage.toLowerCase()}.`
+        });
+    }
 }
 
 /**
