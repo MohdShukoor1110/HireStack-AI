@@ -16,6 +16,66 @@ const ai = new GoogleGenAI({
     apiKey: config.GOOGLE_GENAI_API_KEY
 });
 
+const MODEL = 'gemini-2.5-flash-lite';
+
+function createAiRequestError(operation, cause) {
+    const causeMessage = cause instanceof Error ? cause.message : String(cause);
+    const error = new Error(`Gemini ${operation} request failed: ${causeMessage}`);
+
+    error.cause = cause;
+    if (cause?.code !== undefined) {
+        error.code = cause.code;
+    }
+
+    const status = cause?.status ?? cause?.statusCode;
+    if (status !== undefined) {
+        error.status = status;
+    }
+
+    return error;
+}
+
+async function generateJson({ operation, prompt, schema }) {
+    let response;
+
+    try {
+        response = await ai.models.generateContent({
+            model: MODEL,
+            contents: prompt,
+            config: {
+                responseMimeType: 'application/json',
+                responseSchema: schema
+            }
+        });
+    } catch (cause) {
+        throw createAiRequestError(operation, cause);
+    }
+
+    if (typeof response?.text !== 'string' || !response.text.trim()) {
+        const error = new Error(`Gemini returned an empty response for ${operation}.`);
+        error.code = 'AI_EMPTY_RESPONSE';
+        throw error;
+    }
+
+    let result;
+    try {
+        result = JSON.parse(response.text);
+    } catch (cause) {
+        const error = new Error(`Gemini returned invalid JSON for ${operation}.`);
+        error.code = 'AI_INVALID_JSON';
+        error.cause = cause;
+        throw error;
+    }
+
+    if (!result || typeof result !== 'object' || Array.isArray(result)) {
+        const error = new Error(`Gemini returned an invalid response shape for ${operation}.`);
+        error.code = 'AI_INVALID_RESPONSE';
+        throw error;
+    }
+
+    return result;
+}
+
 const interviewReportSchema = {
     type: "object",
     properties: {
@@ -142,34 +202,30 @@ export async function generateInterviewReport ({ resume, selfDescription, jobDes
         Job Description: ${jobDescription}
     `;
 
-    const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash-lite',
-        contents: prompt,
-        config: {
-            responseMimeType: "application/json",
-            responseSchema: interviewReportSchema
-        }
-    })
-
-    return JSON.parse(response.text);
+    return generateJson({
+        operation: 'interview report generation',
+        prompt,
+        schema: interviewReportSchema
+    });
 };
 
 async function generatePdfFromHtml( htmlContent ) {
     const browser = await puppeteer.launch();
-    const page = await browser.newPage();
-    await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
+    try {
+        const page = await browser.newPage();
+        await page.setContent(htmlContent, { waitUntil: 'networkidle0' });
 
-    const pdfBuffer = await page.pdf({ 
-        format: 'A4', margin: {
-            top: '20mm',
-            bottom: '20mm',
-            left: '15mm',
-            right: '15mm'
-        }
-    });
-
-    await browser.close();
-    return pdfBuffer;
+        return await page.pdf({
+            format: 'A4', margin: {
+                top: '20mm',
+                bottom: '20mm',
+                left: '15mm',
+                right: '15mm'
+            }
+        });
+    } finally {
+        await browser.close();
+    }
 }
 
 export async function generateResumePdf({ resume, selfDescription, jobDescription }) {
@@ -198,16 +254,17 @@ export async function generateResumePdf({ resume, selfDescription, jobDescriptio
         The resume should not be so lengthy, it should ideally be 1-2 pages long when converted to PDF. Focus on quality rather than quantity and make sure to include all the relevant information that can increase the candidate's chances of getting an interview call for the given job description.
     `;
 
-    const response = await ai.models.generateContent({
-        model: 'gemini-2.5-flash-lite',
-        contents: prompt,
-        config: {
-            responseMimeType: 'application/json',
-            responseSchema: resumePdfSchema
-        }
-    })
+    const jsonContent = await generateJson({
+        operation: 'resume generation',
+        prompt,
+        schema: resumePdfSchema
+    });
 
-    const jsonContent = JSON.parse(response.text);
+    if (typeof jsonContent.html !== 'string' || !jsonContent.html.trim()) {
+        const error = new Error('Gemini returned no HTML for the generated resume.');
+        error.code = 'AI_INVALID_RESPONSE';
+        throw error;
+    }
 
     const pdfBuffer = await generatePdfFromHtml(jsonContent.html);
     return pdfBuffer;
